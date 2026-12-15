@@ -34,7 +34,7 @@ Nankai University, Tianjin 300071, China. E-mail: leiyu@nankai.edu.cn.}}
  pdftitle={Exact Gaussian Isoperimetry in Infinite Product Spaces},
  pdfauthor={Lei Yu},
  pdfsubject={Exact Gaussian Isoperimetry in Infinite Product Spaces},
- pdfkeywords={isoperimetry, product measures, log-Sobolev profile, spectral gap, cube, Bobkov inequality}
+ pdfkeywords={isoperimetry, product measures, log-Sobolev profile, spectral gap, Poincare half-spaces, cube, Bobkov inequality}
 }
 \begin{document}
 \maketitle
@@ -51,7 +51,10 @@ log-Sobolev profile to separate quadratically from its tangent at zero.
 Under a strict one-factor tail gap the criterion is also necessary,
 even for equality along a sequence of volumes tending to zero.
 The proof relates the fourth variation of the log-Sobolev functional to the geometry of
-isoperimetric boundaries in products of growing dimension. 
+isoperimetric boundaries in products of growing dimension.
+Sublevel sets of normalized sums of first eigenfunctions, which we call
+Poincar\'e half-spaces, are asymptotically optimal on this interval
+after a vanishing volume correction. 
 %It allows
 %unbounded first eigenfunctions. 
 %Applications include the probability
@@ -70,45 +73,52 @@ $\inf_{n\ge1} I_n^\square(a)=\pi\IG(a)$ for $0<a\le\Phi(-6.57)$.
 
 \noindent\textbf{Keywords.}
 Dimension-free isoperimetry, product measures, logarithmic Sobolev
-inequality, spectral gap, Gaussian profile, relative perimeter, cube.\par
+inequality, spectral gap, Poincar\'e half-spaces, Gaussian profile, relative perimeter, cube.\par
 \medskip
 \noindent\textbf{2020 Mathematics Subject Classification.} 49Q20, 26B30, 60E15, 58J65.
 
 \section{Introduction}\label{sec:intro}
-For a fixed volume $a$, how small can the perimeter of a set become
-if the number of independent coordinates is allowed to grow?
-For standard Gaussian measure, half-spaces minimize perimeter in
-every dimension \cite{Borell,ST}. For other product measures the
-answer can depend on whether a minimizing sequence uses a bounded
-number of coordinates or distributes its variation among many of them.
+The isoperimetric problem in a product probability space has two
+aspects: the geometry of perimeter minimizers in a given dimension,
+and the behavior of the optimal perimeter as the number of factors
+increases. The distinction is particularly significant for the
+Euclidean (or Riemannian) product metric. For the standard Gaussian
+measure the two problems have the same answer: half-spaces minimize
+perimeter at every prescribed volume and in every dimension, by the
+Gaussian isoperimetric theorem of Borell and Sudakov--Tsirel'son
+\cite{Borell,ST}. For a non-Gaussian product, however, a minimizing
+sequence may distribute its variation among an increasing number
+of independent coordinates rather than remain a cylinder over a
+fixed number of factors.
 
-This distinction already appears for a probability measure on the line
-with density proportional to $e^{-x^4}$. We show that at every
-sufficiently small fixed volume its dimension-free isoperimetric
-profile agrees exactly with a scaled Gaussian profile. No finite
-power attains this value. Normalized sums of first eigenfunctions yield an approximating
-sequence after a correction of the volume.
-The same conclusion holds on a class of weighted manifolds that we
-describe in terms of a one-factor functional inequality.
+We investigate this second phenomenon at a fixed, sufficiently small
+volume. The central question is whether the Gaussian profile can be
+\emph{exactly} optimal in the limit of large product dimension even
+when no finite product is Gaussian. The answer is affirmative, for
+example, for the probability measure on the line with density
+proportional to $e^{-x^4}$. The constant multiplying the Gaussian
+profile is then the square root of the optimal log-Sobolev constant,
+which in this case coincides with the spectral gap. The asymptotically
+minimizing sets are obtained, up to a vanishing volume correction,
+from sublevel sets of normalized sums of first eigenfunctions. We
+call such sets \emph{Poincar\'e half-spaces}, to emphasize their
+origin in the extremizers of the sharp Poincar\'e inequality.
+Every finite power has a strictly larger optimal perimeter. Thus exact Gaussian isoperimetry in this
+sense is not a rigidity statement characterizing Gaussian factors;
+it describes an extremal limit of non-Gaussian products.
 
-The smooth-manifold result also passes to suitable nonsmooth limits.
-Section~\ref{sec:limits} extends the approximation principle used in
-\cite[Theorem~2]{LDP}, with a uniform small-volume interval, and gives a
-sufficient condition based on a common smooth comparison space.
-The unit cube poses a related problem with a boundary. Denote by
-$I_m^\square(a)$ the least relative Euclidean perimeter at volume $a$
-in $(0,1)^m$. We prove
-\[
- \inf_{m\ge1} I_m^\square(a)=\pi\IG(a)
- \qquad\text{for }0<a\le\Phi(-6.57).
-\]
-The qualitative identity and finite-power strictness follow from
-Corollary~\ref{cor:cube-limit} by smooth approximation of the interval
-from above. Here the displayed threshold is explicit. The separate
-proof in Section~\ref{sec:cube}
-works directly with functions on a cube and uses even reflection at
-its faces. A weighted flux couples the coordinate estimates through
-the Euler derivative of the full functional. Seven polynomial pairs and a sequence of volume barriers give the stated threshold.
+The main result identifies a criterion in terms of the entropy--Fisher
+information tradeoff of a single factor. Rather than imposing a
+strictly positive lower curvature bound of the same size as the
+optimal log-Sobolev constant, we use nonnegative Bakry--\'Emery
+curvature and a quantitative separation of the nonlinear log-Sobolev
+profile from its tangent at zero entropy. This yields an exact
+small-volume interval, a dimension-dependent strict remainder, and,
+under a natural tail hypothesis, a converse. The criterion also leads
+to exact results for certain nonsmooth spaces, including Euclidean
+cubes with relative perimeter. The latter application connects the
+functional-inequality approach with the questions of Glaudo
+\cite{Glaudo} about the limiting isoperimetric profile of the cube.
 
 \subsection{Setting and previous results}\label{sec:setting}
 Let $X=(M,g,\mu)$ be a connected, complete, oriented, smooth Riemannian
@@ -134,7 +144,9 @@ equal to $+\infty$ outside this class. Define, for $0\le a\le1$,
 \end{equation}
 The limit exists because extending a set by an unused coordinate
 preserves its volume and perimeter. All these profiles are symmetric
-about $1/2$.
+about $1/2$. Throughout, the term \emph{infinite product profile}
+refers to the limit in \eqref{eq:profiles}; we need not introduce a
+perimeter directly on an infinite Cartesian product.
 
 Write $\varphi$ and $\Phi$ for the standard Gaussian density and
 distribution function, and let $\IG=\varphi\circ\Phi^{-1}$ on $(0,1)$,
@@ -154,13 +166,72 @@ where $\operatorname{Ent}_\mu(u)=\int u\log u\,d\mu-
 (\int u\,d\mu)\log\int u\,d\mu$ for $u\ge0$. We use natural logarithms,
 $0\log0=0$, and assume $0<K<\infty$. Linearization gives $K\le\lambda_1$.
 
-Dimension-free estimates for product measures have a long history
-\cite{BH,Barthe}. One source of exact identities is contact between
-the one-factor profile and a Gaussian lower bound. Under suitable
-regularity conditions, optimality of coordinate cylinders then
-persists in an interval around the contact volume \cite{Contact}.
-At small volumes a different comparison follows from the spectral
-gap and the log-Sobolev inequality. In the present setting,
+\paragraph{Gaussian comparison and product isoperimetry.}
+The logarithmic Sobolev inequality of Gross \cite{Gross} and the
+curvature--dimension method of Bakry and \'Emery \cite{BakryEmery}
+provide a functional-analytic framework for dimension-free
+inequalities. The Gaussian isoperimetric inequality admits the
+functional form established by Bobkov \cite{BobkovFunctional,Bobkov};
+Bakry and Ledoux \cite{BakryLedoux} developed a semigroup version of
+Gaussian comparison for diffusion generators of positive curvature.
+In particular, if $\operatorname{Ric}_\infty\ge \kappa g$ for
+$\kappa>0$, their theorem gives
+$I_n(a)\ge\sqrt{\kappa}\,\IG(a)$ in every power. The constant is
+controlled by the curvature lower bound, rather than necessarily by
+the optimal log-Sobolev constant. In our setting the latter may be
+positive even when the best uniform lower bound for the weighted
+Ricci curvature is zero, as happens for $V(x)=x^4$ and for the flat
+interval or circle.
+
+A substantial literature studies isoperimetry for products of
+non-Gaussian measures. Bobkov \cite{BobkovHalfspaces} characterized
+coordinate half-space optimality for log-concave products with the
+uniform ($\ell_\infty$) metric; this metric is different from the
+Riemannian product metric considered here. For Euclidean products,
+Bobkov and Houdr\'e \cite{BH} established dimension-free estimates
+for isoperimetric constants, while Barthe, Cattiaux and Roberto
+\cite{BCR2006,BCR2007} obtained dimension-free profile estimates for
+measures with tails interpolating between exponential and Gaussian.
+Barthe \cite{Barthe} proved optimality of coordinate half-spaces at
+half-volume for several classes of product measures. The stability
+of coordinate and non-coordinate half-spaces in products was
+investigated further by Barthe, Bianchini and Colesanti
+\cite{BBC}; in particular the stability criterion for a coordinate
+half-space of a smooth one-dimensional product relates the second
+derivative of the potential at its boundary to the spectral gap.
+For background on geometric isoperimetric comparison in products,
+see also Ros \cite{Ros}.
+
+Exact profile identities may result from contact between a one-factor
+profile and a scaled Gaussian comparison profile. Under suitable
+regularity conditions, the optimality of cylinders persists on a
+common interval around an interior contact point, as shown in
+\cite{Contact}. That mechanism is different from the one studied
+here: the relevant contact occurs at zero volume and, in the regime
+of our main theorem, the limiting profile is not attained in any
+finite power.
+
+\paragraph{From functional inequalities to sharp asymptotics.}
+Classical results of Ledoux \cite{LedouxBuser,LedouxSemigroup} and
+Bobkov \cite{BobkovLogConcave} connect Gaussian-type isoperimetry
+and logarithmic Sobolev inequalities under appropriate geometric or
+convexity assumptions. Milman \cite{MilmanConvexity,Milman} developed
+a general framework relating isoperimetric, concentration and
+functional inequalities under curvature lower bounds. These
+comparisons, in particular the implication from logarithmic Sobolev
+inequalities to Gaussian-type isoperimetry, are fundamental for
+obtaining dimension-free lower estimates, but do not in general
+identify the optimal profile or its exact contact with a Gaussian
+profile.
+
+In earlier work \cite{LDP}, the author studied the large-deviation
+regime, where the prescribed volume decreases exponentially with the
+number of factors. Under the hypotheses of the corresponding
+large-deviation theorem, the limit of the squared perimeter-to-volume
+ratio, divided by the dimension, is determined by the convexified
+entropy--Fisher information profile of one factor. The central-limit
+regime, where the volume is fixed as the dimension increases, gives
+an upper estimate involving the spectral gap. In the present setting,
 \cite[Theorem~5]{LDP} and \cite[Theorem~1.2]{Yu} give, respectively,
 \begin{equation}\label{eq:prior}
  I_\infty(a)\le\sqrt{\lambda_1}\,\IG(a)\quad(0\le a\le1),
@@ -168,12 +239,59 @@ gap and the log-Sobolev inequality. In the present setting,
  \lim_{a\downarrow0}\frac{I_\infty(a)}{\IG(a)}=\sqrt K .
 \end{equation}
 Section~\ref{sec:entropy} recalls why the perimeter conventions in
-these statements agree here. Even when $K=\lambda_1$, the estimates
-in \eqref{eq:prior} leave open whether the upper bound is attained
-at any positive volume. Our aim is to determine when equality holds
-on a whole interval adjacent to zero.
+these statements agree here. The first estimate uses the central
+limit theorem applied to sums of functions of independent factors
+whose Rayleigh quotients approach $\lambda_1$; the second identifies
+the sharp leading constant in the small-volume limit in terms of
+$K$. If $K=\lambda_1$, the Gaussian upper bound is consequently
+asymptotically sharp as $a\downarrow0$. This does not establish
+equality at any positive volume: a strictly positive deficit can
+be of smaller order than the leading asymptotic. The purpose of
+this paper is to determine when that deficit vanishes identically
+on a nontrivial interval, with a bound uniform over all finite
+product dimensions.
+
+\paragraph{Poincar\'e half-spaces.}
+Whenever the spectral gap is attained, we call a nontrivial sublevel
+set of a nonconstant extremizer of the sharp Poincar\'e inequality
+a \emph{Poincar\'e half-space}. In the smooth setting such an
+extremizer, after centering, is an eigenfunction of $-L$ associated
+with its first positive eigenvalue. The terminology describes the defining function,
+not a claim of optimality in a given finite dimension; the boundary
+need not be an affine hyperplane. By tensorization, a centered sum
+of first eigenfunctions of the individual factors is again a first
+eigenfunction on the product. In particular, if $u$ satisfies
+$-Lu=\lambda_1 u$, $\int u\,d\mu=0$ and $\int u^2d\mu=1$, the sets
+\[
+ H_{n,t}=\left\{(x_1,\ldots,x_n)\in M^n:
+       \frac1{\sqrt n}\sum_{i=1}^n u(x_i)<t\right\}
+\]
+are Poincar\'e half-spaces. More generally, a nonzero sum of
+centered first modes with arbitrary real coefficients defines such
+a half-space. The equal-weight choice $H_{n,t}$
+distributes the variation among all the coordinates: its defining
+function converges in law to a standard Gaussian, and the norm of
+its gradient converges in $L^1$ to $\sqrt{\lambda_1}$ by the law of
+large numbers. Coarea, followed by a volume correction of vanishing
+perimeter cost, gives a sequence of sets of prescribed volume $a$
+whose perimeter has limit superior at most $\sqrt{\lambda_1}\,\IG(a)$; see
+Section~\ref{sec:closing} for the argument under our main hypothesis.
+In a Gaussian space the Poincar\'e extremizers are affine functions,
+so this terminology recovers ordinary Gaussian half-spaces. In
+non-Gaussian spaces, it identifies a natural class of candidates
+for asymptotic, rather than necessarily finite-dimensional,
+optimality. We will show that the equal-weight sequence is indeed
+asymptotically optimal at small volumes under the criterion below.
 
 \subsection{The entropy profile and the main criterion}
+The analytical object used below is the nonlinear log-Sobolev
+inequality, also known as an entropy--energy inequality; see
+Bakry, Gentil and Ledoux \cite{BGL} and Wang \cite{WangNonlinear}
+for this functional-inequality framework, and \cite{LDP} for its
+connection with large deviations of product isoperimetric profiles.
+Here we study not merely the growth of this profile at large entropy,
+but its second-order separation from the sharp linear inequality
+near equilibrium.
 For a probability density $r$ with respect to $\mu$ write
 \begin{equation}\label{eq:entropy-def}
  D(r)=\int r\log r\,d\mu,\qquad
@@ -214,10 +332,17 @@ with covariance $K^{-1}\mathrm{Id}$. The conclusions also hold
 for $1-a_0\le a<1$.
 \end{theorem}
 
-A Gaussian half-space in the added coordinates realizes the second
-equality in \eqref{eq:finite-mixed}. For the pure powers, the strict
-inequality holds even when $n$ depends on $a$. The size of the
-strict margin is quantified below.
+Condition \eqref{eq:Q} forces $K=\lambda_1$ (see
+Section~\ref{sec:entropy}), so the identity in \eqref{eq:conclusion}
+attains the spectral-gap upper bound in \eqref{eq:prior}.
+In particular, the Poincar\'e half-spaces $H_{n,t}$, with the volume correction described
+above, supply an asymptotically minimizing sequence at every fixed
+volume in this interval. The addition of Gaussian coordinates makes it possible to attain this
+value in finite dimension: a Gaussian half-space in those coordinates
+realizes the second equality in \eqref{eq:finite-mixed}. In contrast,
+no finite pure power attains the infinite-product value in the same
+interval. This strict inequality holds even when $n$ depends on $a$.
+The size of the strict margin is quantified below.
 
 Condition \eqref{eq:Q} is equivalent to the existence of $c>0$ such that
 \begin{equation}\label{eq:global}
@@ -267,7 +392,14 @@ above and the converse precludes equality arbitrarily close to zero.
 
 The gap matters for the converse. For a Gaussian factor, $K_\infty=K$ and translations
 give $\Theta(d)=2Kd$ for all $d\ge0$, while the Gaussian identity holds
-at every volume.
+at every volume. The tail hypothesis thus distinguishes the
+non-Gaussian small-volume mechanism of Theorem~\ref{th:main} from
+exact Gaussian equality arising from the classical curvature model.
+Theorem~\ref{th:converse} also shows why merely proving equality
+of the spectral gap and the optimal log-Sobolev constant is not
+the full criterion: one must distinguish the behavior of the sharp
+inequality at positive entropy and the order of its deficit as
+entropy tends to zero.
 
 \subsection{Finite powers and examples}\label{cor:global}
 A stronger condition is the global quadratic bound
@@ -317,6 +449,130 @@ its uniformity hypothesis for a smooth approximation of the uniform
 interval, by comparing all approximants with a single smooth model.
 \end{remark}
 
+\paragraph{Approximation and nonsmooth factors.}
+The stability of isoperimetric profiles under approximation from
+above or from within is due to Milman
+\cite[Theorem~6.10 and Corollaries~6.11--6.12]{MilmanConvexity}.
+The same principle was used in \cite[Theorem~2 and Appendix~B]{LDP}
+to extend large-deviation results beyond smooth positive densities.
+Here there is a further issue: even if the profile converges at every
+fixed volume and in every fixed dimension, the small-volume interval
+of Theorem~\ref{th:main} may a priori shrink to zero along the
+approximating sequence. We therefore formulate a uniform version of
+the limit argument in Theorem~\ref{th:limit}. A sufficient condition
+is the existence of measure-preserving Lipschitz maps to the
+approximants from a single smooth space satisfying \eqref{eq:Q}
+(Corollary~\ref{cor:limit-model}). This supplies the common interval
+and also transfers the finite-power margin. The profile convergence
+itself is Milman's result; the additional uniform estimates and the
+construction of a common comparison space are the ingredients
+needed for the present exact small-volume problem. We do not assert
+that \eqref{eq:Q} on an arbitrary nonsmooth limit alone suffices.
+
+\paragraph{Application to the Euclidean cube.}
+The continuous cube $Q_n=(0,1)^n$, equipped with normalized Lebesgue
+measure and relative Euclidean perimeter, is a basic example where
+fixed-dimensional and dimension-free isoperimetry differ. The exact
+profile of the square is classical (see, e.g., Brezis and Bruckstein
+\cite{BrezisBruckstein}); in each fixed dimension the minimizers at
+sufficiently small volumes are intersections of small balls centered
+at vertices with the cube \cite{RitoreVernadakis}. At half-volume the
+optimality of coordinate slabs goes back to Hadwiger \cite{Hadwiger}.
+Glaudo \cite{Glaudo} established the constancy of the profile on a
+neighborhood of half-volume in each fixed dimension and asked for
+a dimension-independent neighborhood; see \cite{Contact} for a
+central interval uniform in dimension. Milman's recent work
+\cite{MilmanSlabs} gives substantial results for the three-dimensional
+cube and shows that the general conjecture that neighborhoods of
+faces exhaust the optimal candidates fails in dimension at least
+ten (with the radius restriction in his formulation). A subsequent
+preprint of Deng, Li and Liu \cite{DengLiLiu} reports a full
+classification in the three-dimensional cube. Such fixed-dimensional
+classification results do not by themselves determine the infimum of
+the profiles over arbitrarily large dimension.
+
+Denote the relative profile of $Q_n$ by $I_n^\square$ and its
+pointwise limit by $I_\infty^\square$. The dimension-free Gaussian
+comparison of Barthe and Maurey \cite[Theorem~7]{BartheMaurey} gives
+the lower bound in
+\[
+ \sqrt{2\pi}\,\IG(a)\le I_\infty^\square(a)
+ \le \min\{1,\pi\IG(a)\}.
+\]
+The upper bounds follow, respectively, from coordinate slabs and
+the spectral-gap estimate in \eqref{eq:prior}, since the optimal
+log-Sobolev and Poincar\'e constants of the unit interval are both
+$\pi^2$. In the cube the equal-weight Poincar\'e half-spaces take
+the explicit form
+\[
+ H_{n,t}^\square=\left\{x\in(0,1)^n:
+       \sqrt{\frac2n}\sum_{i=1}^n\cos(\pi x_i)<t\right\}.
+\]
+Their defining functions are first Neumann eigenfunctions of the
+cube. The small-volume result below shows that these half-spaces,
+with thresholds tending to $\Phi^{-1}(a)$ and the vanishing volume
+correction, realize the limiting profile. The sharp logarithmic Sobolev inequality on the circle
+(and hence on an interval by reflection) goes back to Weissler
+\cite{Weissler} and Rothaus \cite{Rothaus}, with a direct heat-flow
+proof by \'Emery and Yukich \cite{EmeryYukich}.
+Glaudo \cite[Theorem~1.2]{Glaudo} proved that the lower bound
+$\sqrt{2\pi}\,\IG$ is strictly below $I_\infty^\square$ at every
+interior volume other than $1/2$. The sharp small-volume asymptotic
+of \cite{Yu} further yields
+\[
+ \lim_{a\downarrow0}\frac{I_\infty^\square(a)}{\IG(a)}=\pi.
+\]
+Theorem~\ref{cube:th:main} strengthens this limit to the exact identity
+\[
+ \boxed{\displaystyle I_\infty^\square(a)=\pi\IG(a)
+          \qquad (0<a\le\Phi(-6.57)).}
+\]
+In particular, it gives an explicit expression for the limiting
+profile on a nonempty interval and thus a partial answer to
+Glaudo's question about an explicit formula for that profile
+\cite[Open Question~1.3]{Glaudo}. The qualitative identity also
+follows from Corollary~\ref{cor:cube-limit}, using the common smooth
+model described above. The stronger finite-power bound in that
+corollary shows that, for some $b_\square,c_\square>0$, every
+$n\ge1$ and $0<a\le b_\square$ satisfy
+\[
+ \left(\frac{I_n^\square(a)}a\right)^2
+ \ge \pi^2\left(\frac{\IG(a)}a\right)^2
+       +\frac{c_\square}{n}\log^2\frac1a.
+\]
+Consequently the sequence $I_n^\square(a)$ cannot be eventually
+constant at any fixed volume in this latter interval. This gives a
+negative answer to \cite[Open Question~1.2]{Glaudo}, which asks whether
+the limiting value is always attained in a sufficiently large finite
+dimension. The endpoints of the two proved intervals need not be
+identical: the finite-power remainder is qualitative, whereas the
+threshold $\Phi(-6.57)$ is explicit. The fourth-order obstruction in
+Section~\ref{sec:cube} also implies that the exact interval cannot
+extend beyond $\Phi(-\sqrt3)$ on the small-volume side.
+
+\paragraph{Relation to Gaussian slabs.}
+There is another direct connection with Milman's work
+\cite{MilmanSlabs}. For the product of the uniform probability on
+$[0,T]$ and standard Gaussian measure, he established optimality
+of Gaussian-coordinate half-spaces for every volume when
+$T\le\sqrt{2\pi}$, and proved that they are never minimizing when
+$T>\pi$. In the intervening range
+$\sqrt{2\pi}<T\le\pi$, his trichotomy allows a small-volume phase
+of Gaussian half-spaces, but does not ensure that this phase has
+positive length. After scaling all coordinates by $\pi$,
+Corollary~\ref{cor:cube-limit} gives
+\[
+ I_{[0,\pi]^n\times\gamma_{1,\ell}}(a)=\IG(a)
+ \qquad(n,\ell\ge1,\ 0<a\le b_\square),
+\]
+with the uniform probability on the interval factors. For $n=1$
+this establishes a nonempty Gaussian half-space phase at the
+critical slab width $T=\pi$. Compression of the interval coordinate
+by the factor $T/\pi\le1$ gives the same small-volume comparison for
+all $T\le\pi$, while Gaussian half-spaces provide the reverse bound.
+The result identifies the small-volume phase, not the full transition
+profile of the slabs.
+
 \subsection{Why fourth order enters the proof}\label{sec:plan}
 Put $x=\log(1/a)$. The entropy estimate of \cite{Yu}, combined with
 \eqref{eq:global}, already separates $I_n$ from $\sqrt K\,\IG$
@@ -326,6 +582,13 @@ can be as small as a constant times $x^2/n$. Even an additive
 error tending to zero with $a$ may exceed this term.
 
 The origin of this scale can be seen after normalizing $K=1$.
+The ordinary second variation of the log-Sobolev deficit vanishes
+along the first eigenspace when $K=\lambda_1$. A purely spectral-gap
+estimate is therefore insufficient in these directions. The next
+nontrivial term, after optimizing the second-order correction to the
+first mode, is of fourth order. Theorem~\ref{th:ncq} identifies
+this optimized coefficient with the quadratic entropy separation
+and relates it to a fourth-order variation of Gaussian graphs.
 If the normal to a minimizing boundary is approximated, after
 rescaling, by a sum of first modes with coefficients $s_i$, then
 $\sum_i s_i^2\asymp x$. The first quantity that controls how
@@ -351,13 +614,19 @@ volume.
 
 \paragraph{Sufficiency.}
 Sections~\ref{sec:trs-manifold}--\ref{sec:selection} work at a smooth
-lower support of $I_n$. Slicing gives a regularized first mode in
+lower support of $I_n$. The use of the first and second variations of
+weighted perimeter belongs to the classical geometric approach to
+isoperimetry (see \cite{Ros,Morgan,Milman}); the BV slicing and
+approximation tools are those of \cite{AFP,Maggi}. Here the lower
+support is selected to retain information at the fourth-order scale
+uniformly in the number of factors. Slicing gives a regularized first mode in
 each coordinate. The scale of regularization depends on the slice.
 The support is chosen so that the accumulated errors can be controlled
 even when the violation of the proposed inequality tends to zero.
 Sections~\ref{sec:rough-means}--\ref{sec:rough-both-tails} then bound
 the displacement of the boundary from a level set of the sum of
-these modes.
+these modes. The corresponding level set of the unregularized sum
+is the boundary candidate furnished by a Poincar\'e half-space.
 
 Two comparisons are needed to recover the fourth-order coefficient.
 A signed flux gives the central mass, while a flow built from compactly
@@ -372,7 +641,19 @@ Section~\ref{sec:even} proves the one-dimensional criterion.
 Section~\ref{sec:limits} passes uniform profile inequalities to nonsmooth
 limits and supplies a common-model sufficient condition.
 Section~\ref{sec:cube} applies this extension to the cube and proves the
-explicit cube estimate by a differential Bobkov inequality and heat-flow regularization. It also gives two obstructions, one from the fourth variation and one for scalar induction.
+explicit cube estimate. Its independent argument uses the functional
+Gaussian inequality of Bobkov and the diffusion method of Bakry and
+Ledoux \cite{BobkovFunctional,Bobkov,BakryLedoux}, starting from the
+comparison of Barthe and Maurey \cite{BartheMaurey}. At the sharp
+spectral scale the usual curvature estimate is insufficient. We
+instead use an integrated Bochner identity and a one-coordinate
+flux calibration in which all coordinates are coupled by the common
+Euler derivative of the full functional. Seven pairs of polynomials,
+certified by exact rational Bernstein subdivision, and successive
+volume barriers lead to the explicit threshold. Heat-flow
+regularization allows the argument to be carried out for the
+relative BV perimeter. This section also gives two obstructions,
+one from the fourth variation and one for scalar induction.
 Appendix~\ref{app:notation} collects the notation for the boundary
 argument.
 
@@ -3867,8 +4148,9 @@ Since $o(\mathcal Y)=o(M+U+D_*)$, this contradicts positivity.
 We have proved $I_n(a)\ge \IG(a)$ on a common small-volume interval
 for all $n$.
 \paragraph{The reverse bound at exact volume.}
-For completeness we give the volume correction in the central
-limit argument of \cite[Theorem~5]{LDP}. Choose a centered first eigenfunction $\phi$ of variance one
+For completeness we give the volume correction for the Poincar\'e
+half-spaces in the central limit argument of
+\cite[Theorem~5]{LDP}. Choose a centered first eigenfunction $\phi$ of variance one
 and put $Y_N=N^{-1/2}\sum_{i=1}^N\phi(x_i)$. Then $Y_N$ converges
 in law to a standard normal, and $|\nabla Y_N|\to1$ in $L^1$
 by the law of large numbers. If $\alpha=\Phi^{-1}(a)$, coarea
@@ -3967,8 +4249,9 @@ dominating $b-V''$ wherever this is positive. Compensate its
 integral with two symmetric negative bumps far out where
 $V''\ge b+1$, of absolute height at most one. The resulting
 perturbation has zero integral and first moment, so its second
-primitive can be taken compactly supported. The curvature
-criterion for $V_b$ and bounded density comparison give
+primitive can be taken compactly supported. The Bakry--\'Emery curvature
+criterion \cite{BakryEmery} for $V_b$ and the bounded perturbation
+principle of Holley and Stroock \cite{HolleyStroock} give
 $K_{\rm LS}>0$. The form embedding is then compact by the
 entropy bound and local Rellich compactness.
 
@@ -3979,7 +4262,8 @@ $v(x)\le p(x)/V'(x)$. Since $V(x)/x^2\to\infty$ and
 $V(x)\le V(0)+xV'(x)$, we have
 $V'(x)/\sqrt{V(x)+\log V'(x)}\to\infty$.
 Using monotonicity of $u\sqrt{\log(1/u)}$ near zero, it follows
-that $p(x)/\IG(v(x))\to\infty$. To verify optimality of a half-line, observe that
+that $p(x)/\IG(v(x))\to\infty$. For the one-dimensional half-line isoperimetric property of
+log-concave measures (see \cite{BobkovHalfspaces}), observe that
 the quantile density is symmetric and concave, so the sum
 of its endpoint costs for an interval is at least its value
 at the interval length. Subadditivity and decomposition into
@@ -4139,8 +4423,10 @@ This precludes \eqref{eq:strong}.
 \end{proof}
 
 \section{Passage to nonsmooth limits}\label{sec:limits}
-The approximation principle used in \cite[Theorem~2 and Appendix~B]{LDP}
-for the large-deviation profile also applies to exact small-volume
+Milman's approximation principle
+\cite[Theorem~6.10 and Corollaries~6.11--6.12]{MilmanConvexity},
+previously used for the large-deviation profile in
+\cite[Theorem~2 and Appendix~B]{LDP}, also applies to exact small-volume
 inequalities, provided the interval of validity does not shrink along the
 approximating sequence. We state this extension in a form that separates
 stability of the isoperimetric profile from the uniform estimates needed
@@ -4240,7 +4526,8 @@ decrease its outer content, and enlargements within the support are
 intersections of ambient enlargements with the support.
 
 For clarity, we justify the passage from Minkowski content to the
-relaxed BV convention in this setting. For a Lipschitz function
+relaxed BV convention in this setting, using the relaxation approach
+of Ambrosio, Di Marino and Gigli \cite{ADMG}. For a Lipschitz function
 $f:Y^n\to[0,1]$ put $f_h(x)=\sup_{d_n(x,y)<h}f(y)$, where $d_n$
 is the product distance, and
 $E_t=\{f>t\}$. The layer-cake formula and Fatou's lemma give
@@ -4649,7 +4936,9 @@ Indeed, take two independent uniform points and pass from one to the other by re
 For the BV extension, reflect evenly to the torus; equal traces on each gluing face ensure preservation of normalized variation. Mollify with even periodic mollifiers and mix with the constant mean to stay strictly inside $(0,1)$ while preserving that mean. If $f_j=(1-\delta_j)\rho_j*f+\delta_j\E f$, the total variation contraction for the vector measure $(\beta I(f)\mu,D_\mu f)$ and uniform continuity of $I$ give $\limsup\mathcal A_\beta(f_j)\le\mathcal A_\beta(f)$. Indeed, the difference between the two scalar densities $I(f_j)$ and $\rho_j*I(f)$ goes to zero in $L^1$, since both converge there to $I(f)$. The additional gradient change due to mixing is bounded in $L^1$ by $\delta_j |D_{\mu_m}f|(C_m)$. The BV conclusion follows.
 \end{proof}
 
-For the initial bound put $d_0=\sqrt{2/\pi}$. The map $(x_i)\mapsto(\pi\Phi(x_i))$ sends Gaussian measure to $\mu_m$ and is $1/d_0$-Lipschitz. For a smooth trial map, apply Gaussian Bobkov's inequality \cite{Bobkov} to the composition with this transport. Since $d_0\pi\varphi(x)\le1$, the chain rule gives $\mathcal A_{d_0}(f)\ge d_0 I(\E f)$. Approximation gives the BV case, and monotonicity extends the estimate to all $\beta\ge d_0$. Now apply Lemma~\ref{cube:lem:barrier} successively with $b=\Phi(-z_b)$, $a_*=\Phi(-z_a)$ from Table~\ref{cube:tab:cert}, taking $d=d_0$ in the first row and $d$ equal to the preceding $\beta$ thereafter. The preceding lower bound supplies the next barrier by monotonicity of $\mathcal A_\beta$ in $\beta$. For each row let $\lambda_0$ be the square root of its left endpoint. The required inequalities are
+For the initial bound, we use the Gaussian transport underlying the
+cube comparison of Barthe and Maurey \cite[Theorem~7]{BartheMaurey}.
+Put $d_0=\sqrt{2/\pi}$. The map $(x_i)\mapsto(\pi\Phi(x_i))$ sends Gaussian measure to $\mu_m$ and is $1/d_0$-Lipschitz. For a smooth trial map, apply Gaussian Bobkov's inequality \cite{Bobkov} to the composition with this transport. Since $d_0\pi\varphi(x)\le1$, the chain rule gives $\mathcal A_{d_0}(f)\ge d_0 I(\E f)$. Approximation gives the BV case, and monotonicity extends the estimate to all $\beta\ge d_0$. Now apply Lemma~\ref{cube:lem:barrier} successively with $b=\Phi(-z_b)$, $a_*=\Phi(-z_a)$ from Table~\ref{cube:tab:cert}, taking $d=d_0$ in the first row and $d$ equal to the preceding $\beta$ thereafter. The preceding lower bound supplies the next barrier by monotonicity of $\mathcal A_\beta$ in $\beta$. For each row let $\lambda_0$ be the square root of its left endpoint. The required inequalities are
 \[
  \beta z_b>\lambda_0,\qquad
  d-\lambda_0 m(z_b)>e^{-(z_a^2-z_b^2)/2}(\beta-\lambda_0m(z_a)),
@@ -4664,7 +4953,7 @@ For $x>0$, an alternative pair of bounds used in the Lean proof is
 \]
 For each rational function $r$ in this display, $\varphi(x)r(x)-\Phi(-x)$ tends to zero at infinity. Its derivative is $24\varphi(x)/(x^4+6x^2+3)^2$ for the lower bound and $-6\varphi(x)/(x^3+3x)^2$ for the upper bound. These signs prove both estimates. Combining them with the degree-eleven Taylor lower bound for the positive exponential gives strict separation in every row, with $d=0.79772$ in the first.
 
-\paragraph{Sharpness in the limit.}
+\paragraph{Sharpness in the limit via Poincar\'e half-spaces.}
 To obtain the matching isoperimetric upper bound, take $Y_m=\sqrt{2/m}\sum_i\cos x_i$ on $C_m$. The CLT gives $Y_m\Rightarrow N(0,1)$ and $|\nabla Y_m|\to1$ in $L^1$ by the law of large numbers. Coarea on threshold intervals $[\Phi^{-1}(a)+h,\Phi^{-1}(a)+2h]$ gives sets with volume $v>a$ tending to $a$ and normalized perimeter with limsup at most $I(a)$, by first taking $m\to\infty$ then $h\downarrow0$. Multiplying by the complement of a corner square of volume $1-a/v$ in two additional coordinates corrects the volume, with additional normalized perimeter at most $2v\sqrt{1-a/v}/\pi$. Taking indicators in \eqref{cube:eq:main} gives the lower bound; rescaling the metric to the unit cube multiplies perimeters by $\pi$. Taking cylinders shows that the profile is nonincreasing in the dimension. Hence its infimum equals its limit. The change $f\mapsto 1-f$ and complementation give the assertions at the opposite end. This proves Theorem~\ref{cube:th:main}.
 
 \paragraph{A direct proof of Gaussian convergence.}
@@ -4700,6 +4989,17 @@ $r\downarrow0$ and use continuity of $\Phi$.
 
 
 \subsection{Relation to the general entropy-profile criterion}
+The sharp logarithmic Sobolev inequality on the circle was proved by
+Weissler \cite{Weissler} and Rothaus \cite{Rothaus}; \'Emery and
+Yukich \cite{EmeryYukich} gave a heat-flow proof. In fact the
+quartic term in the Fisher information dissipation identity on
+p.~174 of \cite{EmeryYukich}, retained and integrated rather than
+discarded, gives precisely the nonlinear bound below: with their
+substitution $h^2=2r$, the term $4\int h'^4/(3h^2)\,d\mu$ is
+$\frac16\int r|\partial_x\log r|^4\,d\mu\ge F(r)^2/6$ for a
+normalized density. We include the following proof in the Neumann
+interval formulation to make its relation to the ground-state
+identity of Section~\ref{sec:even} explicit.
 \begin{proposition}\label{cube:prop:LS}
 On the normalized interval $[0,\pi]$ with Neumann boundary, and on the circle of circumference $2\pi$ with uniform probability, the entropy $D(r)=\int r\log r\dd\mu$ and Fisher information $F(r)=4\int|\nabla\sqrt r|^2\dd\mu$ satisfy
 \begin{equation}\label{cube:eq:ls}
@@ -4963,23 +5263,40 @@ do we use the last inequality of Lemma~\ref{lem:ambient-bv}.
 \paragraph{Generative-AI use disclosure.}
 The author used ChatGPT (OpenAI) in developing and preparing this
 manuscript and in writing Lean code for selected mathematical
-arguments. The Lean code verifies parts of the proofs in the paper. 
+arguments. The proofs in the paper were partially verified in Lean. 
 %the seven polynomial calibrations, the Gaussian volume barriers and their iteration under explicit analytic hypotheses. A complete formal verification of the manifold criterion and the cube theorem remains open. The author is responsible for the mathematical statements
 %and proofs.
 
 % The bibliography is embedded for stand-alone compilation with pdfLaTeX.
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
+
+\bibitem{ADMG}
+Luigi Ambrosio, Simone Di Marino, and Nicola Gigli.
+\newblock Perimeter as relaxed Minkowski content in metric measure spaces.
+\newblock {\em Nonlinear Anal.}, 153:78--88, 2017.
 
 \bibitem{AFP}
 Luigi Ambrosio, Nicola Fusco, and Diego Pallara.
 \newblock {\em Functions of Bounded Variation and Free Discontinuity Problems}.
 \newblock Oxford University Press, 2000.
 
+\bibitem{BakryEmery}
+Dominique Bakry and Michel \'Emery.
+\newblock Diffusions hypercontractives.
+\newblock In {\em S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Math.,
+  vol.~1123, pp.~177--206. Springer, 1985.
+
 \bibitem{BGL}
 Dominique Bakry, Ivan Gentil, and Michel Ledoux.
 \newblock {\em Analysis and Geometry of {Markov} Diffusion Operators}, volume
   348 of {\em Grundlehren der mathematischen Wissenschaften}.
 \newblock Springer, 2014.
+
+\bibitem{BakryLedoux}
+Dominique Bakry and Michel Ledoux.
+\newblock L\'evy--Gromov's isoperimetric inequality for an infinite
+  dimensional diffusion generator.
+\newblock {\em Invent. Math.}, 123:259--281, 1996.
 
 \bibitem{Barthe}
 Franck Barthe.
@@ -4988,10 +5305,36 @@ Franck Barthe.
 \newblock
   \href{https://doi.org/10.1006/jfan.2000.3708}{doi:10.1006/jfan.2000.3708}.
 
-\bibitem{BH}
-Sergei~G. Bobkov and Christian Houdr{\'e}.
-\newblock Isoperimetric constants for product probability measures.
-\newblock {\em Ann. Probab.}, 25(1):184--205, 1997.
+\bibitem{BBC}
+Franck Barthe, Chiara Bianchini, and Andrea Colesanti.
+\newblock Isoperimetry and stability of hyperplanes for product probability measures.
+\newblock {\em Ann. Mat. Pura Appl.}, 192:165--190, 2013.
+
+\bibitem{BCR2006}
+Franck Barthe, Patrick Cattiaux, and Cyril Roberto.
+\newblock Interpolated inequalities between exponential and Gaussian,
+  Orlicz hypercontractivity and isoperimetry.
+\newblock {\em Rev. Mat. Iberoam.}, 22(3):993--1067, 2006.
+
+\bibitem{BCR2007}
+Franck Barthe, Patrick Cattiaux, and Cyril Roberto.
+\newblock Isoperimetry between exponential and Gaussian.
+\newblock {\em Electron. J. Probab.}, 12:1212--1237, 2007.
+
+\bibitem{BartheMaurey}
+Franck Barthe and Bernard Maurey.
+\newblock Some remarks on isoperimetry of Gaussian type.
+\newblock {\em Ann. Inst. H. Poincar\'e Probab. Statist.}, 36(4):419--434, 2000.
+
+\bibitem{BobkovFunctional}
+Sergey G. Bobkov.
+\newblock A functional form of the isoperimetric inequality for the Gaussian measure.
+\newblock {\em J. Funct. Anal.}, 135(1):39--49, 1996.
+
+\bibitem{BobkovHalfspaces}
+Sergey G. Bobkov.
+\newblock Extremal properties of half-spaces for log-concave distributions.
+\newblock {\em Ann. Probab.}, 24(1):35--48, 1996.
 
 \bibitem{Bobkov}
 Sergey G. Bobkov.
@@ -4999,26 +5342,72 @@ Sergey G. Bobkov.
   proof of the isoperimetric inequality in {Gauss} space.
 \newblock {\em Ann. Probab.}, 25(1):206--214, 1997.
 
+\bibitem{BobkovLogConcave}
+Sergey G. Bobkov.
+\newblock Isoperimetric and analytic inequalities for log-concave probability measures.
+\newblock {\em Ann. Probab.}, 27(4):1903--1921, 1999.
+
+\bibitem{BH}
+Sergei~G. Bobkov and Christian Houdr{\'e}.
+\newblock Isoperimetric constants for product probability measures.
+\newblock {\em Ann. Probab.}, 25(1):184--205, 1997.
+
 \bibitem{Borell}
 Christer Borell.
 \newblock The {Brunn--Minkowski} inequality in {Gauss} space.
 \newblock {\em Invent. Math.}, 30:207--216, 1975.
+
+\bibitem{BrezisBruckstein}
+Haim Brezis and Alfred Bruckstein.
+\newblock A sharp relative isoperimetric inequality for the square.
+\newblock {\em C. R. Math. Acad. Sci. Paris}, 359(9):1191--1199, 2021.
+
+\bibitem{DengLiLiu}
+Bin Deng, Jiahuan Li, and Yilu Liu.
+\newblock Relative isoperimetry in the three-dimensional cube: classification and quantitative stability.
+\newblock \href{https://arxiv.org/abs/2610.08644}{arXiv:2610.08644}, 2026.
+
+\bibitem{EmeryYukich}
+Michel \'Emery and Joseph E. Yukich.
+\newblock A simple proof of the logarithmic Sobolev inequality on the circle.
+\newblock In {\em S\'eminaire de Probabilit\'es XXI}, Lecture Notes in Math.,
+  vol.~1247, pp.~173--175. Springer, 1987.
+
+\bibitem{Glaudo}
+Federico Glaudo.
+\newblock On the isoperimetric profile of the hypercube.
+\newblock {\em Math. Ann.}, 390:477--492, 2024.
+\newblock \href{https://arxiv.org/abs/2305.20051}{arXiv:2305.20051}.
 
 \bibitem{Gross}
 Leonard Gross.
 \newblock Logarithmic {Sobolev} inequalities.
 \newblock {\em Amer. J. Math.}, 97(4):1061--1083, 1975.
 
+\bibitem{Hadwiger}
+Hugo Hadwiger.
+\newblock Gitterperiodische Punktmengen und Isoperimetrie.
+\newblock {\em Monatsh. Math.}, 76:410--418, 1972.
+
+\bibitem{HolleyStroock}
+Richard Holley and Daniel W. Stroock.
+\newblock Logarithmic Sobolev inequalities and stochastic Ising models.
+\newblock {\em J. Stat. Phys.}, 46:1159--1194, 1987.
+
+\bibitem{LedouxBuser}
+Michel Ledoux.
+\newblock A simple analytic proof of an inequality by P. Buser.
+\newblock {\em Proc. Amer. Math. Soc.}, 121(3):951--959, 1994.
+
+\bibitem{LedouxSemigroup}
+Michel Ledoux.
+\newblock Semigroup proofs of the isoperimetric inequality in Euclidean and Gauss space.
+\newblock {\em Bull. Sci. Math.}, 118(6):485--510, 1994.
+
 \bibitem{Maggi}
 Francesco Maggi.
 \newblock {\em Sets of Finite Perimeter and Geometric Variational Problems}.
 \newblock Cambridge University Press, 2012.
-
-\bibitem{Milman}
-Emanuel Milman.
-\newblock Isoperimetric and concentration inequalities: Equivalence under
-  curvature lower bound.
-\newblock {\em Duke Math. J.}, 154(2):207--239, 2010.
 
 \bibitem{MilmanConvexity}
 Emanuel Milman.
@@ -5027,10 +5416,38 @@ Emanuel Milman.
 \newblock {\em Invent. Math.}, 177(1):1--43, 2009.
 \newblock \href{https://arxiv.org/abs/0712.4092}{arXiv:0712.4092}.
 
+\bibitem{Milman}
+Emanuel Milman.
+\newblock Isoperimetric and concentration inequalities: Equivalence under
+  curvature lower bound.
+\newblock {\em Duke Math. J.}, 154(2):207--239, 2010.
+
+\bibitem{MilmanSlabs}
+Emanuel Milman.
+\newblock Isoperimetric inequalities on slabs with applications to cubes and Gaussian slabs.
+\newblock {\em Comm. Pure Appl. Math.}, 79(4):1012--1072, 2026.
+\newblock \href{https://doi.org/10.1002/cpa.70020}{doi:10.1002/cpa.70020}.
+
 \bibitem{Morgan}
 Frank Morgan.
 \newblock Regularity of isoperimetric hypersurfaces in {Riemannian} manifolds.
 \newblock {\em Trans. Amer. Math. Soc.}, 355(12):5041--5052, 2003.
+
+\bibitem{RitoreVernadakis}
+Manuel Ritor\'e and Efstratios Vernadakis.
+\newblock Isoperimetric inequalities in Euclidean convex bodies.
+\newblock {\em Trans. Amer. Math. Soc.}, 367(7):4983--5014, 2015.
+
+\bibitem{Ros}
+Antonio Ros.
+\newblock The isoperimetric problem.
+\newblock In {\em Global Theory of Minimal Surfaces}, Clay Math. Proc.,
+  vol.~2, pp.~175--209. Amer. Math. Soc., 2005.
+
+\bibitem{Rothaus}
+Oscar S. Rothaus.
+\newblock Logarithmic Sobolev inequalities and the spectrum of Sturm--Liouville operators.
+\newblock {\em J. Funct. Anal.}, 39(1):42--56, 1980.
 
 \bibitem{ST}
 V.~N. Sudakov and B.~S. Tsirel'son.
@@ -5038,21 +5455,31 @@ V.~N. Sudakov and B.~S. Tsirel'son.
   measures.
 \newblock {\em J. Soviet Math.}, 9(1):9--18, 1978.
 
+\bibitem{WangNonlinear}
+Feng-Yu Wang.
+\newblock Generalized transportation-cost inequalities and applications.
+\newblock {\em Potential Anal.}, 28(4):321--334, 2008.
+
+\bibitem{Weissler}
+Fred B. Weissler.
+\newblock Logarithmic Sobolev inequalities and hypercontractive estimates on the circle.
+\newblock {\em J. Funct. Anal.}, 37(2):218--234, 1980.
+
 \bibitem{LDP}
 Lei Yu.
 \newblock Large deviations principle for isoperimetry and its equivalence to
   nonlinear log-{Sobolev} inequalities.
 \newblock \href{https://arxiv.org/abs/2510.04030}{arXiv:2510.04030}, 2025.
 
-\bibitem{Contact}
-Lei Yu.
-\newblock Dimension-free isoperimetry near {Gaussian} contact points.
-\newblock \href{https://arxiv.org/abs/2610.18351}{arXiv:2610.18351}, 2026.
-
 \bibitem{Yu}
 Lei Yu.
 \newblock Sharp small-volume isoperimetry from log-{Sobolev} inequalities.
 \newblock \href{https://arxiv.org/abs/2609.23537}{arXiv:2609.23537}, 2026.
+
+\bibitem{Contact}
+Lei Yu.
+\newblock Dimension-free isoperimetry near {Gaussian} contact points.
+\newblock \href{https://arxiv.org/abs/2610.18351}{arXiv:2610.18351}, 2026.
 
 \end{thebibliography}
 \end{document}
