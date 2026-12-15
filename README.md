@@ -1,8 +1,8 @@
-# Exact Gaussian Isoperimetry in Product Spaces
+# Exact Gaussian Isoperimetry in Infinite Product Spaces
 
 **Lei Yu** — Nankai University
 
-This repository accompanies the manuscript *Exact Gaussian Isoperimetry in Product Spaces*. It contains the paper and the exact-rational computational certificates used in its proof of the explicit small-volume result for Euclidean cubes (Theorem 17.1).
+This repository accompanies the manuscript *Exact Gaussian Isoperimetry in Infinite Product Spaces*. It contains the paper and the exact-rational computational certificates used in its proof of the explicit small-volume result for Euclidean cubes (Theorem 17.1).
 
 ## Manuscript
 
