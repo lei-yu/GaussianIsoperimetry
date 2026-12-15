@@ -112,4 +112,4 @@ The Python script checks the finite algebraic and rational inequalities needed f
 
 ## Citation
 
-Lei Yu, *Exact Gaussian Isoperimetry in Product Spaces*, manuscript.
+Lei Yu, *Exact Gaussian Isoperimetry in Infinite Product Spaces*, manuscript.
